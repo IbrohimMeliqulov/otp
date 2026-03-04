@@ -16,8 +16,8 @@ export class SmsService {
         try {
             const { data } = await this.$axios.post<{ data: { token: string } }>('/auth/login',
                 {
-                    email: "ibrahimoff.uz@gmail.com",
-                    password: 'x7FTih9l1g1aRGq4btMy7fOySY2yepdxcVHeQdg4'
+                    email: process.env.EMAIL,
+                    password: process.env.PASSWORD
                 }
             )
             this.token = data.data.token
